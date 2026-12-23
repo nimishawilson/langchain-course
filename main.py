@@ -3,6 +3,7 @@ import os
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_ollama import ChatOllama
 
 load_dotenv()
 
@@ -25,7 +26,8 @@ Born into the wealthy Musk family in Pretoria, South Africa, Musk emigrated to C
         input_variables=["information"], template=summary_template
     )
 
-    llm = ChatGoogleGenerativeAI(model="gemini-3.1-flash-lite", temperature=0)
+    # llm = ChatGoogleGenerativeAI(model="gemini-3.1-flash-lite", temperature=0)
+    llm = ChatOllama(model="gemma3:270m", temperature=0)
     chain = summary_prompt_template | llm
     response = chain.invoke(input={"information": information})
     print(response.text())
